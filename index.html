@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRAND SHOWDOWN — a THE FINALS inspired arena shooter</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💥</text></svg>" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- ============ IN-GAME HUD ============ -->
+  <div id="hud" class="hidden">
+    <div id="vignette"></div>
+    <div id="lowhp"></div>
+
+    <!-- crosshair -->
+    <div id="crosshair">
+      <div class="ch-line ch-t"></div><div class="ch-line ch-b"></div>
+      <div class="ch-line ch-l"></div><div class="ch-line ch-r"></div>
+      <div class="ch-dot"></div>
+      <div id="hitmarker">
+        <div class="hm hm1"></div><div class="hm hm2"></div>
+        <div class="hm hm3"></div><div class="hm hm4"></div>
+      </div>
+    </div>
+
+    <!-- nameplate of the enemy you're aiming at -->
+    <div id="nameplate" class="hidden">
+      <div id="np-name">DJANGO</div>
+      <div id="np-hpwrap"><div id="np-hp"></div></div>
+    </div>
+
+    <!-- top center: match clock + announcer -->
+    <div id="topcenter">
+      <div id="matchclock">8:00</div>
+      <div id="announcer"></div>
+    </div>
+
+    <!-- top right: standings -->
+    <div id="standings"></div>
+
+    <!-- top left: killfeed -->
+    <div id="killfeed"></div>
+
+    <!-- station widgets -->
+    <div id="stations"></div>
+
+    <!-- bottom left: health -->
+    <div id="healthbox">
+      <div id="classname">MEDIUM</div>
+      <div id="healthbarwrap"><div id="healthbar"></div></div>
+      <div id="healthnum">250</div>
+    </div>
+
+    <!-- bottom right: ammo -->
+    <div id="ammobox">
+      <div id="weaponname">AKM</div>
+      <div id="ammo"><span id="mag">30</span><span id="reserve">/ 90</span></div>
+      <div id="nades">◆ ◆</div>
+    </div>
+
+    <!-- carrying indicator -->
+    <div id="carrying" class="hidden">💰 CARRYING CASH — DEPOSIT AT A CASHOUT STATION</div>
+
+    <!-- interact prompt -->
+    <div id="interact" class="hidden">
+      <div id="interactlabel">HOLD <b>E</b> TO PICK UP CASH</div>
+      <div id="interactbarwrap"><div id="interactbar"></div></div>
+    </div>
+
+    <!-- respawn overlay -->
+    <div id="respawn" class="hidden">
+      <div class="rs-title">ELIMINATED</div>
+      <div id="rs-killer"></div>
+      <div id="rs-timer"></div>
+      <div class="rs-hint">Change class: <b>1</b> Light · <b>2</b> Medium · <b>3</b> Heavy</div>
+      <div id="rs-class"></div>
+    </div>
+
+    <!-- world-space markers -->
+    <div id="markers"></div>
+  </div>
+
+  <!-- ============ MAIN MENU ============ -->
+  <div id="menu">
+    <div class="stripe top"></div>
+    <div id="logo">
+      <div class="logo-the">THE</div>
+      <div class="logo-main">GRAND<br/>SHOWDOWN</div>
+      <div class="logo-sub">A LOVE LETTER TO <b>THE FINALS</b> · DESTRUCTION INCLUDED</div>
+    </div>
+
+    <div id="menu-flow">
+      <div id="menu-home">
+        <button id="btn-play" class="big-btn">ENTER THE ARENA</button>
+        <div class="menu-opts">
+          <label><input type="checkbox" id="opt-sound" checked /> SOUND</label>
+          <label><input type="checkbox" id="opt-voice" checked /> ANNOUNCER VOICE</label>
+        </div>
+      </div>
+
+      <div id="menu-class" class="hidden">
+        <div class="class-title">CHOOSE YOUR BUILD</div>
+        <div id="classcards"></div>
+        <button id="btn-deploy" class="big-btn">DEPLOY ▸</button>
+        <button id="btn-back" class="ghost-btn">◂ BACK</button>
+      </div>
+    </div>
+
+    <div id="ticker"><div id="ticker-inner"></div></div>
+    <div class="stripe bottom"></div>
+  </div>
+
+  <!-- ============ PAUSE ============ -->
+  <div id="pause" class="hidden">
+    <div class="pause-title">PAUSED</div>
+    <button id="btn-resume" class="big-btn">RESUME</button>
+    <button id="btn-quit" class="ghost-btn">QUIT TO MENU</button>
+  </div>
+
+  <!-- ============ MATCH END ============ -->
+  <div id="endscreen" class="hidden">
+    <div id="end-title">MATCH OVER</div>
+    <div id="end-sub"></div>
+    <div id="podium"></div>
+    <button id="btn-again" class="big-btn">RUN IT BACK</button>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
